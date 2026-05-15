@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import GameCanvas from "@/components/game/GameCanvas";
 import GameHUD from "@/components/game/GameHUD";
 import GameOverlay from "@/components/game/GameOverlay";
+import { speak, stopSpeaking, CALLOUTS } from "@/lib/voiceHost";
 
 export default function Game() {
   const { trackId } = useParams();
@@ -33,12 +34,13 @@ export default function Game() {
     setBeatMap(generateBeatMap(track, track.duration));
   }, [track]);
 
-  // Countdown
+  // Countdown — speak intro when countdown hits 0
   useEffect(() => {
     if (gameState !== "countdown") return;
     if (countdown <= 0) {
       setGameState("playing");
       startTimeRef.current = performance.now();
+      speak(CALLOUTS.gameStart(track.name, track.bpm));
       return;
     }
     const t = setTimeout(() => setCountdown((c) => c - 1), 1000);
@@ -62,10 +64,12 @@ export default function Game() {
     return () => cancelAnimationFrame(rafRef.current);
   }, [gameState, track]);
 
-  // Save score on finish
+  // Save score on finish + speak recap
   useEffect(() => {
-    if (gameState !== "finished" || !user) return;
+    if (gameState !== "finished") return;
     const accuracy = hits + misses > 0 ? Math.round((hits / (hits + misses)) * 100) : 0;
+    speak(CALLOUTS.gameOver(score, accuracy));
+    if (!user) return;
     base44.entities.Score.create({
       user_email: user.email,
       username: user.full_name || user.email,
@@ -84,6 +88,10 @@ export default function Game() {
     setCombo((c) => {
       const newCombo = c + 1;
       setMaxCombo((m) => Math.max(m, newCombo));
+      // Announce combo milestones
+      if (newCombo === 10 || newCombo === 25 || newCombo === 50) {
+        speak(CALLOUTS.highCombo(newCombo));
+      }
       return newCombo;
     });
     setHits((h) => h + 1);
