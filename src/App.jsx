@@ -14,6 +14,7 @@ import Leaderboard from '@/pages/Leaderboard';
 import Playlists from '@/pages/Playlists';
 import Profile from '@/pages/Profile';
 import GitHub from '@/pages/GitHub';
+import Audiotool from '@/pages/Audiotool';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -48,6 +49,7 @@ const AuthenticatedApp = () => {
         <Route path="/playlists" element={<Playlists />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/github" element={<GitHub />} />
+        <Route path="/audiotool" element={<Audiotool />} />
       </Route>
       <Route path="/game/:trackId" element={<Game />} />
       <Route path="*" element={<PageNotFound />} />

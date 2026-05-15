@@ -1,6 +1,6 @@
 import { audiotool } from "@audiotool/nexus";
 
-const CLIENT_ID = import.meta.env.VITE_AUDIOTOOL_CLIENT_ID || "nexus-beat-app";
+const CLIENT_ID = "3151d834-502c-456a-b1ea-5aed6fccbf55";
 const REDIRECT_URL = window.location.origin + "/";
 
 let _client = null;
@@ -13,9 +13,10 @@ export async function getAudiotoolClient() {
   _initPromise = audiotool({
     clientId: CLIENT_ID,
     redirectUrl: REDIRECT_URL,
-    scope: "project:write",
+    scope: "user:read project:write preset:read",
   }).then((at) => {
     _client = at;
+    _initPromise = null;
     return at;
   });
 

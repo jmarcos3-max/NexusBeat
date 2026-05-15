@@ -1,5 +1,5 @@
 import { Outlet, NavLink, useLocation } from "react-router-dom";
-import { Music, Gamepad2, Search, ListMusic, User, Trophy, GitBranch } from "lucide-react";
+import { Music, Gamepad2, Search, ListMusic, User, Trophy, GitBranch, Music2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -10,6 +10,7 @@ const navItems = [
   { to: "/playlists", icon: ListMusic, label: "Playlists" },
   { to: "/profile", icon: User, label: "Profile" },
   { to: "/github", icon: GitBranch, label: "GitHub" },
+  { to: "/audiotool", icon: Music2, label: "Audiotool" },
 ];
 
 export default function Layout() {
