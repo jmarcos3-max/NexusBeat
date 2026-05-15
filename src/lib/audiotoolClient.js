@@ -1,7 +1,7 @@
 import { audiotool } from "@audiotool/nexus";
 
 const CLIENT_ID = "3151d834-502c-456a-b1ea-5aed6fccbf55";
-const REDIRECT_URL = window.location.origin + "/";
+const REDIRECT_URL = window.location.origin + "/audiotool";
 
 let _client = null;
 let _initPromise = null;

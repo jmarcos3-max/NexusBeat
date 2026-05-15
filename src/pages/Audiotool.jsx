@@ -13,9 +13,29 @@ export default function Audiotool() {
   useEffect(() => {
     getAudiotoolClient().then(async (at) => {
       setClient(at);
-      setStatus(at.status);
-      if (at.status === "authenticated") {
+      // Wait a tick for the SDK to process any OAuth callback in the URL
+      const finalStatus = at.status;
+      setStatus(finalStatus);
+      if (finalStatus === "authenticated") {
         loadUserAndProjects(at);
+      } else {
+        // If there's a code in the URL, the SDK may still be processing it — poll briefly
+        const hasCode = window.location.search.includes("code=");
+        if (hasCode) {
+          let attempts = 0;
+          const poll = setInterval(async () => {
+            attempts++;
+            const fresh = await getAudiotoolClient();
+            if (fresh.status === "authenticated") {
+              clearInterval(poll);
+              setStatus("authenticated");
+              loadUserAndProjects(fresh);
+            } else if (attempts > 10) {
+              clearInterval(poll);
+              setStatus("unauthenticated");
+            }
+          }, 300);
+        }
       }
     }).catch((err) => {
       setError(err.message);
