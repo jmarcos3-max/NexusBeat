@@ -13,7 +13,7 @@ export async function getAudiotoolClient() {
   _initPromise = audiotool({
     clientId: CLIENT_ID,
     redirectUrl: REDIRECT_URL,
-    scope: "user:read project:write preset:read",
+    scope: "project:write",
   }).then((at) => {
     _client = at;
     _initPromise = null;
