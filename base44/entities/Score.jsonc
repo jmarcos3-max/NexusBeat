@@ -1,0 +1,42 @@
+{
+  "name": "Score",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "username": {
+      "type": "string"
+    },
+    "track_id": {
+      "type": "string"
+    },
+    "track_name": {
+      "type": "string"
+    },
+    "score": {
+      "type": "number"
+    },
+    "accuracy": {
+      "type": "number"
+    },
+    "combo": {
+      "type": "number"
+    },
+    "bpm": {
+      "type": "number"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    }
+  },
+  "required": [
+    "user_email",
+    "score"
+  ]
+}

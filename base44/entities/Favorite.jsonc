@@ -1,0 +1,28 @@
+{
+  "name": "Favorite",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "track_id": {
+      "type": "string"
+    },
+    "track_name": {
+      "type": "string"
+    },
+    "artist_name": {
+      "type": "string"
+    },
+    "cover_url": {
+      "type": "string"
+    },
+    "bpm": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "user_email",
+    "track_id"
+  ]
+}
